@@ -62,6 +62,18 @@ class CryptoPage extends StatelessWidget {
                     },
                     child: Text('Рост'),
                   ),
+                  ElevatedButton(
+                    onPressed: () {
+                      context.read<CryptoBloc>().add(FilterLosers());
+                    },
+                    child: Text('Падение'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      context.read<CryptoBloc>().add(FilterTopTen());
+                    },
+                    child: Text('Топ-10'),
+                  ),
 
                   ElevatedButton(
                     onPressed: () {

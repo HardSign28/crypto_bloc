@@ -49,6 +49,29 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
       emit(state.copyWith(cryptoList: gainers.toList()));
     });
 
+    on<FilterLosers>((event, emit) {
+      final losers = state.cryptoList.where(
+        (item) => double.parse(item.percentChange24h) < 0,
+      );
+
+      emit(state.copyWith(cryptoList: losers.toList()));
+    });
+
+    on<FilterTopTen>((event, emit) {
+      final sorted = List.of(state.cryptoList);
+      sorted.sort((a, b) {
+        final bPrice = double.tryParse(b.priceUsd) ?? 0;
+        final aPrice = double.tryParse(a.priceUsd) ?? 0;
+        return bPrice.compareTo(aPrice);
+      });
+
+      emit(
+        state.copyWith(
+          cryptoList: sorted.take(10).toList(),
+        ),
+      );
+    });
+
     on<ResetFilter>((event, emit) {
       add(LoadCryptoData());
     });
